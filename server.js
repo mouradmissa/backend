@@ -7,7 +7,13 @@ const ldap = require('ldapjs');
 const app = express();
 const { Change, Attribute } = require('ldapjs');
 
-app.use(cors());
+
+app.use(cors({
+  origin: "*", 
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 // Connexion à MySQL
